@@ -1,0 +1,63 @@
+@if (missing()) {
+  <div class="card">
+    <h1>Employee not found</h1>
+    <button class="btn" type="button" (click)="cancel()">Back to employees</button>
+  </div>
+} @else {
+  <h1>{{ id() === null ? 'Add employee' : 'Edit employee #' + id() }}</h1>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label>
+      Full name
+      <input type="text" formControlName="name" [class.invalid]="invalid('name')" />
+      @if (invalid('name')) { <small class="error">Full name is required.</small> }
+    </label>
+    <label>
+      Job title
+      <input type="text" formControlName="role" [class.invalid]="invalid('role')" />
+      @if (invalid('role')) { <small class="error">Job title is required.</small> }
+    </label>
+    <label>
+      Department
+      <select formControlName="department">
+        @for (option of departments; track option) { <option [value]="option">{{ option }}</option> }
+      </select>
+    </label>
+    <label>
+      Status
+      <select formControlName="status">
+        @for (option of statuses; track option) { <option [value]="option">{{ option }}</option> }
+      </select>
+    </label>
+    <label>
+      Email
+      <input type="email" formControlName="email" [class.invalid]="invalid('email')" />
+      @if (invalid('email')) { <small class="error">Enter a valid email address.</small> }
+    </label>
+    <label>
+      Phone
+      <input type="tel" formControlName="phone" [class.invalid]="invalid('phone')" />
+      @if (invalid('phone')) { <small class="error">Enter 10 to 15 digits; + and spaces are allowed.</small> }
+    </label>
+    <label>
+      Location
+      <input type="text" formControlName="location" [class.invalid]="invalid('location')" />
+      @if (invalid('location')) { <small class="error">Location is required.</small> }
+    </label>
+    <label>
+      Joining date
+      <input type="date" formControlName="joined" [class.invalid]="invalid('joined')" />
+      @if (invalid('joined')) { <small class="error">Joining date is required.</small> }
+    </label>
+    <label>
+      Annual salary (INR)
+      <input type="number" formControlName="salary" [class.invalid]="invalid('salary')" />
+      @if (invalid('salary')) { <small class="error">Salary must be greater than 0.</small> }
+    </label>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Save</button>
+      <button class="btn" type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+}

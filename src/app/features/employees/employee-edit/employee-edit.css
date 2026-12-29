@@ -1,0 +1,6 @@
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); }
+input, select { height: 44px; }
+.actions { grid-column: 1 / -1; justify-content: flex-end; padding-top: 1rem; border-top: 1px solid var(--border); }
+@media (max-width: 800px) { form { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; } }

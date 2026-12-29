@@ -1,0 +1,39 @@
+<h1>User Management</h1>
+
+<form class="card add" [formGroup]="form" (ngSubmit)="add()">
+  <input formControlName="name" placeholder="Full name" aria-label="Full name" />
+  <input type="email" formControlName="email" placeholder="Email" aria-label="Email" />
+  <select formControlName="role" aria-label="Role"><option>Employee</option><option>Admin</option></select>
+  <button class="btn primary" type="submit" [disabled]="form.invalid">Add user</button>
+</form>
+
+<input #box class="search" type="search" placeholder="Search users" aria-label="Search users" (input)="search.set(box.value)" />
+
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      @for (u of filtered(); track u.id) {
+        <tr>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <select #role aria-label="Role" [disabled]="u.name === me" (change)="setRole(u, role.value)">
+              <option [selected]="u.role === 'Admin'">Admin</option>
+              <option [selected]="u.role === 'Employee'">Employee</option>
+            </select>
+          </td>
+          <td><span class="badge" [attr.data-status]="u.active ? 'Active' : 'Inactive'">{{ u.active ? 'Active' : 'Inactive' }}</span></td>
+          <td>
+            <button class="btn small" type="button" [disabled]="u.name === me" (click)="service.update(u.id, { active: !u.active })">
+              {{ u.active ? 'Deactivate' : 'Activate' }}
+            </button>
+            <button class="btn small danger" type="button" [disabled]="u.name === me" (click)="remove(u)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">No users match your search.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

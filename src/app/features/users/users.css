@@ -1,0 +1,4 @@
+.add { display: grid; grid-template-columns: 1fr 1fr 160px auto; gap: 0.75rem; margin-bottom: 1rem; }
+.search { max-width: 320px; margin-bottom: 1rem; }
+td select { width: 140px; padding: 0.3rem 0.5rem; }
+@media (max-width: 900px) { .add { grid-template-columns: 1fr; } }

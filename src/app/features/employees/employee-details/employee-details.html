@@ -1,0 +1,40 @@
+<a class="back" routerLink="/employees" queryParamsHandling="preserve">← Back to employees</a>
+
+@if (employee(); as e) {
+  <section class="card profile">
+    <span class="avatar large">{{ initials(e.name) }}</span>
+    <div class="title">
+      <h1>{{ e.name }}</h1>
+      <p class="muted">{{ e.role }}</p>
+      <span class="badge" [attr.data-status]="e.status">{{ e.status }}</span>
+    </div>
+    @if (isAdmin()) {
+    <div class="actions">
+      <button class="btn primary" type="button" (click)="edit()">Edit</button>
+      <button class="btn danger" type="button" (click)="remove(e.id, e.name)">Delete</button>
+    </div>
+    }
+  </section>
+
+  <dl class="card info">
+    <div><dt>Employee ID</dt><dd>{{ e.id }}</dd></div>
+    <div><dt>Status</dt><dd>{{ e.status }}</dd></div>
+    <div><dt>Status</dt><dd>{{ e.status }}</dd></div>
+    <div>
+      <dt>Department</dt>
+      <dd><a routerLink="/employees" [queryParams]="{ department: e.department }">{{ e.department }}</a></dd>
+    </div>
+    <div><dt>Email</dt><dd><a href="mailto:{{ e.email }}">{{ e.email }}</a></dd></div>
+    <div><dt>Phone</dt><dd>{{ e.phone }}</dd></div>
+    <div><dt>Location</dt><dd>{{ e.location }}</dd></div>
+    <div><dt>Joined</dt><dd>{{ e.joined | date: 'd MMM y' }}</dd></div>
+    @if (isAdmin()) {
+      <div><dt>Annual salary</dt><dd>{{ e.salary | currency: 'INR' : 'symbol' : '1.0-0' }}</dd></div>
+    }
+  </dl>
+} @else {
+  <div class="card">
+    <h1>Employee not found</h1>
+    <p class="muted">There is no employee with ID "{{ id() }}".</p>
+  </div>
+}

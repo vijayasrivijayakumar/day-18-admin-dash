@@ -1,0 +1,8 @@
+.profile { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
+.title { flex: 1; min-width: 200px; }
+.title h1, .title p { margin: 0 0 0.35rem; }
+.info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 0; }
+dt { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+dd { margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+@media (max-width: 800px) { .info { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .info { grid-template-columns: 1fr; } }

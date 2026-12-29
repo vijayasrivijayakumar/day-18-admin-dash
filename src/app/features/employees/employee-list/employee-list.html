@@ -1,0 +1,62 @@
+<header class="page-header">
+  <div>
+    <h1>Employees</h1>
+    <p class="muted">{{ filtered().length }} shown · {{ activeCount() }} active · {{ all().length }} total</p>
+  </div>
+  @if (isAdmin()) {
+    <a class="btn primary" routerLink="new" queryParamsHandling="preserve">+ Add employee</a>
+  }
+</header>
+
+<div class="chips" aria-label="Filter by department">
+  <a class="chip" [class.selected]="!department()" routerLink="/employees"
+     [queryParams]="{ department: null }" queryParamsHandling="merge">
+    All <span>{{ all().length }}</span>
+  </a>
+  @for (d of departments; track d) {
+    <a class="chip" [class.selected]="department().toLowerCase() === d.toLowerCase()" routerLink="/employees"
+       [queryParams]="{ department: d }" queryParamsHandling="merge">
+      {{ d }} <span>{{ count(d) }}</span>
+    </a>
+  }
+</div>
+
+<div class="toolbar">
+  <input #box type="search" placeholder="Search by name, role, city or ID" aria-label="Search employees"
+         [value]="search()" (input)="setParam('q', box.value)" />
+  <select #order aria-label="Sort employees" (change)="setParam('sort', order.value)">
+    <option value="id" [selected]="sort() === 'id'">Sort: ID</option>
+    <option value="name" [selected]="sort() === 'name'">Sort: Name</option>
+    <option value="joined" [selected]="sort() === 'joined'">Sort: Newest joiners</option>
+  </select>
+</div>
+
+<div class="grid">
+  @for (e of filtered(); track e.id) {
+    <article class="card employee">
+      <a class="person" [routerLink]="[e.id]" queryParamsHandling="preserve">
+        <span class="avatar">{{ initials(e.name) }}</span>
+        <span>
+          <strong>{{ e.name }}</strong>
+          <small class="muted">{{ e.role }}</small>
+        </span>
+      </a>
+      <p class="muted">#{{ e.id }} · {{ e.department }} · {{ e.location }}</p>
+      <footer>
+        <span class="badge" [attr.data-status]="e.status">{{ e.status }}</span>
+        <span class="actions">
+          <a class="btn small" [routerLink]="[e.id]" queryParamsHandling="preserve">View</a>
+          @if (isAdmin()) {
+            <button class="btn small" type="button" (click)="edit(e.id)">Edit</button>
+          }
+        </span>
+      </footer>
+    </article>
+  } @empty {
+    <div class="card empty">
+      <h2>No employees found</h2>
+      <p class="muted">Try another search or department.</p>
+      <a class="btn" routerLink="/employees">Clear filters</a>
+    </div>
+  }
+</div>
